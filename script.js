@@ -2,9 +2,21 @@ const city = document.getElementById('city');
 const button = document.getElementById('button');
 const result = document.getElementById('result');
 
+// Safely handle missing config (e.g., if config.js is not loaded or missing)
+if (typeof config === 'undefined') {
+    window.config = {
+        API_KEY: ''
+    };
+}
+
 button.addEventListener('click', () => {
     const cityName = city.value.trim();
     const key = config.API_KEY;
+
+    if (!key || key === 'YOUR_OPENWEATHERMAP_API_KEY_HERE') {
+        result.innerHTML = `<p class="text-danger">API key is missing. Please configure your API key.</p>`;
+        return;
+    }
 
     if (!cityName) {
         result.innerHTML = `<p>Please enter a city name.</p>`;
