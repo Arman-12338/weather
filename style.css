@@ -1,0 +1,27 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    
+}
+input{
+    width: 200px;
+    border: 10px solid black;
+    border-radius: 10px;
+}
+button{
+   
+    padding: 10px;
+    width: 100px;
+    border: none ;
+    border-radius: 10px !important;
+    position: relative;
+    left: 50px;
+    font-size: 18px;
+  
+}
+button:hover{
+    background-color: rgb(32, 206, 222) !important;
+}
